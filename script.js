@@ -1,569 +1,1061 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+const canteenName = "RGUKT Canteen";
+const gstRate = 5;
 
-body {
-    font-family: Arial, sans-serif;
-    background: white;
-    color: #102f5c;
-}
+let cartItems = [];
+let customerName = "";
 
-header {
-    background: #071b3a;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
+// MODULE 1: JavaScript Variables and Scope
 
-header h1 {
-    margin-bottom: 5px;
-}
+function exploreScope() {
+    var foodItem = "Biryani";
+    let quantity = 2;
+    const price = 150;
 
-nav {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: #8db9f0;
-}
-
-.hero {
-    background: #eaf1fb;
-    padding: 100px 20px;
-    text-align: center;
-}
-
-.hero h2 {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    margin-bottom: 25px;
-}
-
-.btn {
-    background: #071b3a;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-}
-
-section {
-    padding: 60px 8%;
-    text-align: center;
-}
-
-section h2 {
-    margin-bottom: 25px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.card {
-    background: #f3f6fb;
-    padding: 25px;
-    border: 1px solid #dce5f1;
-    border-radius: 10px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px #102f5c20;
-}
-
-.card h3 {
-    margin-bottom: 15px;
-}
-
-.card p {
-    margin: 8px;
-}
-
-button {
-    background: #102f5c;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    margin-top: 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #28609b;
-}
-
-input {
-    padding: 11px;
-    border: 1px solid #b8c9e1;
-    border-radius: 5px;
-    margin: 8px;
-    width: 90%;
-    max-width: 300px;
-}
-
-#scopeResult,
-#functionResult,
-#triggerResult,
-#popupResult {
-    background: #eaf1fb;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 5px;
-}
-
-.alternate {
-    background: #f5f8fd;
-}
-
-.food-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-/*.food-card {
-    background: #f3f6fb;
-    border: 1px solid #dce5f1;
-    padding: 15px;
-    border-radius: 10px;
-}
-
-.food-card h3 {
-    margin-top: 10px;
-}
-
-.food-card p {
-    margin: 8px;
-    font-weight: bold;
-}
-
-.food-image {
-    height: 130px;
-    background: #dce8f7;
-    display: grid;
-    place-items: center;
-    font-size: 65px;
-    border-radius: 8px;
-}*/
-
-.cart {
-    background: #f3f6fb;
-    margin-top: 45px;
-    padding: 25px;
-    border-radius: 10px;
-    max-width: 650px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.cart h3 {
-    margin: 12px;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    border-bottom: 1px solid #dce5f1;
-    gap: 10px;
-}
-
-.cart-item button {
-    padding: 5px 9px;
-}
-
-footer {
-    background: #071b3a;
-    color: white;
-    text-align: center;
-    padding: 35px;
-}
-
-footer p {
-    margin-top: 10px;
-}
-
-@media(max-width: 600px) {
-    .hero h2 {
-        font-size: 28px;
+    function calculateBill() {
+        let total = price * quantity;
+        return total;
     }
 
-    nav {
-        gap: 12px;
+    function cart() {
+        let total = 500;
+
+        function displayTotal() {
+            return total;
+        }
+
+        return displayTotal();
     }
 
-    nav a {
-        font-size: 11px;
+    let blockMessage = "";
+
+    if (true) {
+        let discount = 50;
+        const gst = 5;
+        blockMessage = "Discount: " + discount + ", GST: " + gst;
     }
 
-    section {
-        padding: 45px 5%;
-    }
-}
-/* Food Images */
+    let result =
+        "Global Scope: " + canteenName +
+        " | Function Scope: ₹" + calculateBill() +
+        " | Block Scope: " + blockMessage +
+        " | Lexical Scope: ₹" + cart() +
+        " | var: " + foodItem;
 
-.food-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 12px;
+    document.getElementById("scopeResult").textContent = result;
+    console.log(result);
 }
 
-/* Food Cards */
+// MODULE 2: JavaScript Functions
 
-.food-card {
-    padding: 15px;
-    border-radius: 12px;
-    background-color: white;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    text-align: center;
-    overflow: hidden;
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+function calculateTotal(price, quantity) {
+    return price * quantity;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: white;
-    color: #102f5c;
+function declaration() {
+    let total = calculateTotal(100, 2);
+    document.getElementById("functionResult").textContent =
+        "Function Declaration: Total = ₹" + total;
 }
 
-header {
-    background: #071b3a;
-    color: white;
-    padding: 20px;
-    text-align: center;
+const calculateGST = function(amount) {
+    return amount * 0.05;
+};
+
+function expression() {
+    let gst = calculateGST(500);
+    document.getElementById("functionResult").textContent =
+        "Function Expression: GST = ₹" + gst;
 }
 
-header h1 {
-    margin-bottom: 5px;
+const calculateDiscount = (amount) => amount * 0.10;
+
+function arrow() {
+    let discount = calculateDiscount(500);
+    document.getElementById("functionResult").textContent =
+        "Arrow Function: Discount = ₹" + discount;
 }
 
-nav {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
+document.getElementById("anonymousBtn").addEventListener("click", function() {
+    document.getElementById("functionResult").textContent =
+        "Anonymous Function: Button clicked";
+});
+
+function iife() {
+    (function() {
+        document.getElementById("functionResult").textContent =
+            "Canteen Application Initialized";
+    })();
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-nav a:hover {
-    color: #8db9f0;
-}
-
-.hero {
-    background: #eaf1fb;
-    padding: 100px 20px;
-    text-align: center;
-}
-
-.hero h2 {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    margin-bottom: 25px;
-}
-
-.btn {
-    background: #071b3a;
-    color: white;
-    padding: 12px 20px;
-    text-decoration: none;
-    border-radius: 5px;
-}
-
-section {
-    padding: 60px 8%;
-    text-align: center;
-}
-
-section h2 {
-    margin-bottom: 25px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.card {
-    background: #f3f6fb;
-    padding: 25px;
-    border: 1px solid #dce5f1;
-    border-radius: 10px;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px #102f5c20;
-}
-
-.card h3 {
-    margin-bottom: 15px;
-}
-
-.card p {
-    margin: 8px;
-}
-
-button {
-    background: #102f5c;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    margin-top: 12px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #28609b;
-}
-
-input {
-    padding: 11px;
-    border: 1px solid #b8c9e1;
-    border-radius: 5px;
-    margin: 8px;
-    width: 90%;
-    max-width: 300px;
-}
-
-#scopeResult,
-#functionResult,
-#triggerResult,
-#popupResult {
-    background: #eaf1fb;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 5px;
-}
-
-.alternate {
-    background: #f5f8fd;
-}
-
-.food-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-    margin-top: 30px;
-}
-
-/*.food-card {
-    background: #f3f6fb;
-    border: 1px solid #dce5f1;
-    padding: 15px;
-    border-radius: 10px;
-}
-
-.food-card h3 {
-    margin-top: 10px;
-}
-
-.food-card p {
-    margin: 8px;
-    font-weight: bold;
-}
-
-.food-image {
-    height: 130px;
-    background: #dce8f7;
-    display: grid;
-    place-items: center;
-    font-size: 65px;
-    border-radius: 8px;
-}*/
-
-.cart {
-    background: #f3f6fb;
-    margin-top: 45px;
-    padding: 25px;
-    border-radius: 10px;
-    max-width: 650px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.cart h3 {
-    margin: 12px;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px;
-    border-bottom: 1px solid #dce5f1;
-    gap: 10px;
-}
-
-.cart-item button {
-    padding: 5px 9px;
-}
-
-footer {
-    background: #071b3a;
-    color: white;
-    text-align: center;
-    padding: 35px;
-}
-
-footer p {
-    margin-top: 10px;
-}
-
-@media(max-width: 600px) {
-    .hero h2 {
-        font-size: 28px;
+function parameterFunction() {
+    function addToCartExample(item, quantity) {
+        return item + " Quantity: " + quantity;
     }
 
-    nav {
-        gap: 12px;
+    function welcome() {
+        return "Welcome to RGUKT Canteen";
     }
 
-    nav a {
-        font-size: 11px;
+    function showMessage() {
+        console.log("Order placed successfully");
     }
 
-    section {
-        padding: 45px 5%;
+    let bill = calculateTotal(100, 3);
+    showMessage();
+
+    document.getElementById("functionResult").textContent =
+        addToCartExample("Biryani", 2) +
+        " | " + welcome() +
+        " | Bill: ₹" + bill;
+}
+
+// MODULE 3: JavaScript Events
+
+const mouseBtn = document.getElementById("mouseBtn");
+
+mouseBtn.addEventListener("click", function() {
+    document.getElementById("mouseResult").textContent =
+        "Click Event Detected";
+});
+
+mouseBtn.addEventListener("mouseover", function() {
+    document.getElementById("mouseResult").textContent =
+        "Mouse Over Event Detected";
+});
+
+mouseBtn.addEventListener("mouseout", function() {
+    document.getElementById("mouseResult").textContent =
+        "Mouse Out Event Detected";
+});
+
+mouseBtn.addEventListener("dblclick", function() {
+    document.getElementById("mouseResult").textContent =
+        "Double Click Event Detected";
+});
+
+document.getElementById("keyInput").addEventListener("keydown", function(event) {
+    document.getElementById("keyResult").textContent =
+        "Key Pressed: " + event.key;
+});
+
+document.getElementById("keyInput").addEventListener("keyup", function(event) {
+    console.log("Key released: " + event.key);
+});
+
+document.getElementById("keyboardBtn").addEventListener("click", function() {
+    document.getElementById("keyInput").focus();
+});
+
+const testName = document.getElementById("testName");
+
+testName.addEventListener("focus", function() {
+    document.getElementById("formResult").textContent =
+        "Input field selected";
+});
+
+testName.addEventListener("blur", function() {
+    console.log("Input field lost focus");
+});
+
+document.getElementById("testForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formResult").textContent =
+        "Welcome " + testName.value;
+});
+
+// MODULE 4: JavaScript Event Triggers
+
+function inlineMessage() {
+    document.getElementById("triggerResult").textContent =
+        "Inline Event Handling Executed";
+}
+
+document.getElementById("domBtn").onclick = function() {
+    document.getElementById("triggerResult").textContent =
+        "DOM Event Property Executed";
+};
+
+function listenerMessage() {
+    document.getElementById("triggerResult").textContent =
+        "addEventListener Executed";
+}
+
+const listenerBtn = document.getElementById("listenerBtn");
+
+listenerBtn.addEventListener("click", listenerMessage);
+
+document.getElementById("removeBtn").addEventListener("click", function() {
+    listenerBtn.removeEventListener("click", listenerMessage);
+
+    document.getElementById("triggerResult").textContent =
+        "Event Listener Removed";
+});
+
+// click()
+
+document.getElementById("realAddBtn").addEventListener("click", function() {
+    addToCart("Veg Fried Rice", 80);
+});
+
+document.getElementById("autoAddBtn").addEventListener("click", function() {
+    document.getElementById("realAddBtn").click();
+});
+
+// Custom Events
+
+document.getElementById("customBtn").addEventListener("click", function() {
+    const orderEvent = new CustomEvent("orderPlaced", {
+        detail: {
+            orderId: 101,
+            status: "Success"
+        }
+    });
+
+    document.dispatchEvent(orderEvent);
+});
+
+document.addEventListener("orderPlaced", function(event) {
+    document.getElementById("triggerResult").textContent =
+        "Order ID: " + event.detail.orderId +
+        " Status: " + event.detail.status;
+});
+
+// MODULE 5: JavaScript Popup Boxes
+
+function alertBox() {
+    alert("Order placed successfully!");
+}
+
+function confirmBox() {
+    let result = confirm("Do you want to place the order?");
+
+    if (result) {
+        document.getElementById("popupResult").textContent =
+            "Order Confirmed";
+    } else {
+        document.getElementById("popupResult").textContent =
+            "Order Cancelled";
     }
 }
-/* Food Images */
 
-.food-image {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 12px;
-}
+function promptBox() {
+    let name = prompt("Enter your name:");
 
-/* Food Cards */
+    if (name && name.trim() !== "") {
+        customerName = name.trim();
 
-.food-card {
-    padding: 15px;
-    border-radius: 12px;
-    background-color: white;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    text-align: center;
-    overflow: hidden;
+        document.getElementById("popupResult").textContent =
+            "Welcome " + customerName;
+    }
 }
 
-/*typewriter*/
-.welcome-content{
-    position:relative;
-    z-index:2;
-    text-align:center;
-    padding:60px 20px;
-    color:white;
-    background:#172b42;
-    border-radius:12px;
-}
-.welcome-content h2{
-    font-size:32px;
-}
-.welcome-content h3{
-    color:turquoise;
-    min-height:35px;
+// MINI APPLICATION: Food Menu and Shopping Cart
+
+function addToCart(name, price) {
+    let item = cartItems.find(function(food) {
+        return food.name === name;
+    });
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+
+    document.getElementById("cartItems").dispatchEvent(
+        new Event("itemAdded")
+    );
 }
 
-/*particle.js*/
-#particles-js{
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:#6699eb;
-    z-index:0;
-}
-.home-section{
-    position:relative;
-    overflow:hidden;
-    min-height:350px;
-    width:100%;
-    background-color:#101b2d;
-}
-#particle-js canvas{
-    display:block;
-    width:100%;
-    height:100%;
-}
-.welcome-content{
-    position:relative;
-    z-index:1;
-    text-align: center;
-    padding:70px 20px;
-    color:white;
-    pointer-events:none;
-}
-.welcome-content h3{
-    color:turquoise;
-    min-height:35px;
+document.getElementById("cartItems").addEventListener("itemAdded", function() {
+    console.log("Cart Updated");
+});
+
+document.querySelectorAll(".addBtn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        addToCart(button.dataset.name, Number(button.dataset.price));
+    });
+});
+
+function displayCart() {
+    let cart = document.getElementById("cartItems");
+
+    cart.innerHTML = "";
+
+    let subtotal = 0;
+    let count = 0;
+
+    if (cartItems.length === 0) {
+        cart.innerHTML = "Your cart is empty.";
+    }
+
+    cartItems.forEach(function(item, index) {
+        let amount = item.price * item.quantity;
+
+        subtotal += amount;
+        count += item.quantity;
+
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <div>
+                <b>${item.name}</b><br>
+                ₹${item.price} × ${item.quantity}
+                = ₹${amount}
+            </div>
+
+            <div>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <button onclick="changeQuantity(${index}, -1)">-</button>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+
+        cart.appendChild(div);
+    });
+
+    let gst = subtotal * gstRate / 100;
+
+    let discount = subtotal >= 200
+        ? calculateDiscount(subtotal)
+        : 0;
+
+    let total = subtotal + gst - discount;
+
+    document.getElementById("subtotal").textContent =
+        subtotal.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        gst.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        discount.toFixed(2);
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("cartCount").textContent =
+        count + " items";
 }
 
-/* vanilla tilt*/
-.food-card{
-    transform-style:preserve-3d;
-    transition:transform 0.3s ease;
-    border-radius: 12px;
-    background:white;
-    padding:15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+function changeQuantity(index, value) {
+    cartItems[index].quantity += value;
+
+    if (cartItems[index].quantity <= 0) {
+        cartItems.splice(index, 1);
+    }
+
+    displayCart();
 }
-.food-card img{
-    width:100%;
-    height:180px;
-    object-fit:cover;
-    border-radius: 10px;
+
+function removeItem(index) {
+    cartItems.splice(index, 1);
+    displayCart();
 }
-.food-card button{
-    cursor:pointer;
-    border: none;
-    padding: 10px 20px;
-    border-radius:6px;
-}}
+
+// FOOD IMAGES
+
+const foodImages = {
+    "Veg Fried Rice": "images/veg-fried-rice.jpg.jpg",
+    "Chicken Biryani": "images/chicken-biryani.jpg.jpg",
+    "Masala Dosa": "images/masala-dosa.jpg.jpg",
+    "Sandwich": "images/sandwich.jpg.jpg",
+    "Fresh Juice": "images/fresh-juice.jpg.jpg"
+};
+
+// Display Food Images
+
+document.querySelectorAll(".food-card").forEach(function(card) {
+
+    const addButton = card.querySelector(".addBtn");
+
+    if (!addButton) return;
+
+    const foodName = addButton.dataset.name;
+    const imagePath = foodImages[foodName];
+
+    if (imagePath) {
+
+        const img = document.createElement("img");
+
+        img.src = imagePath;
+        img.alt = foodName;
+        img.className = "food-image";
+
+        card.insertBefore(img, card.firstChild);
+    }
+
+});
+
+// Search Food Items
+
+document.getElementById("searchFood").addEventListener("input", function() {
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll(".food-card").forEach(function(card) {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+
+        card.style.display = name.includes(search) ? "" : "none";
+    });
+});
+
+// Place Order
+
+function placeOrder() {
+    if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let result = confirm("Do you want to place the order?");
+
+    if (result) {
+        let name = customerName || prompt("Enter your name:");
+
+        if (!name || name.trim() === "") {
+            return;
+        }
+
+        customerName = name.trim();
+
+        let total = document.getElementById("total").textContent;
+
+        alert("Order placed successfully!");
+
+        document.getElementById("orderResult").textContent =
+            "Thank you " + customerName +
+            "! Your order is successful. Total: ₹" + total;
+
+        cartItems = [];
+        displayCart();
+
+    } else {
+        document.getElementById("orderResult").textContent =
+            "Order Cancelled";
+    }
+}
+
+// IIFE
+
+(function() {
+    console.log("Canteen Application Initialized");
+})();
+
+// Window and Document Events
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("Page is ready");
+});
+
+window.addEventListener("resize", function() {
+    console.log("Window resized");
+});
+
+window.addEventListener("scroll", function() {
+    console.log("Page scrolling");
+});
+
+displayCart();
+
+
+const canteenName = "RGUKT Canteen";
+const gstRate = 5;
+
+let cartItems = [];
+let customerName = "";
+
+// MODULE 1: JavaScript Variables and Scope
+
+function exploreScope() {
+    var foodItem = "Biryani";
+    let quantity = 2;
+    const price = 150;
+
+    function calculateBill() {
+        let total = price * quantity;
+        return total;
+    }
+
+    function cart() {
+        let total = 500;
+
+        function displayTotal() {
+            return total;
+        }
+
+        return displayTotal();
+    }
+
+    let blockMessage = "";
+
+    if (true) {
+        let discount = 50;
+        const gst = 5;
+        blockMessage = "Discount: " + discount + ", GST: " + gst;
+    }
+
+    let result =
+        "Global Scope: " + canteenName +
+        " | Function Scope: ₹" + calculateBill() +
+        " | Block Scope: " + blockMessage +
+        " | Lexical Scope: ₹" + cart() +
+        " | var: " + foodItem;
+
+    document.getElementById("scopeResult").textContent = result;
+    console.log(result);
+}
+
+// MODULE 2: JavaScript Functions
+
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+function declaration() {
+    let total = calculateTotal(100, 2);
+    document.getElementById("functionResult").textContent =
+        "Function Declaration: Total = ₹" + total;
+}
+
+const calculateGST = function(amount) {
+    return amount * 0.05;
+};
+
+function expression() {
+    let gst = calculateGST(500);
+    document.getElementById("functionResult").textContent =
+        "Function Expression: GST = ₹" + gst;
+}
+
+const calculateDiscount = (amount) => amount * 0.10;
+
+function arrow() {
+    let discount = calculateDiscount(500);
+    document.getElementById("functionResult").textContent =
+        "Arrow Function: Discount = ₹" + discount;
+}
+
+document.getElementById("anonymousBtn").addEventListener("click", function() {
+    document.getElementById("functionResult").textContent =
+        "Anonymous Function: Button clicked";
+});
+
+function iife() {
+    (function() {
+        document.getElementById("functionResult").textContent =
+            "Canteen Application Initialized";
+    })();
+}
+
+function parameterFunction() {
+    function addToCartExample(item, quantity) {
+        return item + " Quantity: " + quantity;
+    }
+
+    function welcome() {
+        return "Welcome to RGUKT Canteen";
+    }
+
+    function showMessage() {
+        console.log("Order placed successfully");
+    }
+
+    let bill = calculateTotal(100, 3);
+    showMessage();
+
+    document.getElementById("functionResult").textContent =
+        addToCartExample("Biryani", 2) +
+        " | " + welcome() +
+        " | Bill: ₹" + bill;
+}
+
+// MODULE 3: JavaScript Events
+
+const mouseBtn = document.getElementById("mouseBtn");
+
+mouseBtn.addEventListener("click", function() {
+    document.getElementById("mouseResult").textContent =
+        "Click Event Detected";
+});
+
+mouseBtn.addEventListener("mouseover", function() {
+    document.getElementById("mouseResult").textContent =
+        "Mouse Over Event Detected";
+});
+
+mouseBtn.addEventListener("mouseout", function() {
+    document.getElementById("mouseResult").textContent =
+        "Mouse Out Event Detected";
+});
+
+mouseBtn.addEventListener("dblclick", function() {
+    document.getElementById("mouseResult").textContent =
+        "Double Click Event Detected";
+});
+
+document.getElementById("keyInput").addEventListener("keydown", function(event) {
+    document.getElementById("keyResult").textContent =
+        "Key Pressed: " + event.key;
+});
+
+document.getElementById("keyInput").addEventListener("keyup", function(event) {
+    console.log("Key released: " + event.key);
+});
+
+document.getElementById("keyboardBtn").addEventListener("click", function() {
+    document.getElementById("keyInput").focus();
+});
+
+const testName = document.getElementById("testName");
+
+testName.addEventListener("focus", function() {
+    document.getElementById("formResult").textContent =
+        "Input field selected";
+});
+
+testName.addEventListener("blur", function() {
+    console.log("Input field lost focus");
+});
+
+document.getElementById("testForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formResult").textContent =
+        "Welcome " + testName.value;
+});
+
+// MODULE 4: JavaScript Event Triggers
+
+function inlineMessage() {
+    document.getElementById("triggerResult").textContent =
+        "Inline Event Handling Executed";
+}
+
+document.getElementById("domBtn").onclick = function() {
+    document.getElementById("triggerResult").textContent =
+        "DOM Event Property Executed";
+};
+
+function listenerMessage() {
+    document.getElementById("triggerResult").textContent =
+        "addEventListener Executed";
+}
+
+const listenerBtn = document.getElementById("listenerBtn");
+
+listenerBtn.addEventListener("click", listenerMessage);
+
+document.getElementById("removeBtn").addEventListener("click", function() {
+    listenerBtn.removeEventListener("click", listenerMessage);
+
+    document.getElementById("triggerResult").textContent =
+        "Event Listener Removed";
+});
+
+// click()
+
+document.getElementById("realAddBtn").addEventListener("click", function() {
+    addToCart("Veg Fried Rice", 80);
+});
+
+document.getElementById("autoAddBtn").addEventListener("click", function() {
+    document.getElementById("realAddBtn").click();
+});
+
+// Custom Events
+
+document.getElementById("customBtn").addEventListener("click", function() {
+    const orderEvent = new CustomEvent("orderPlaced", {
+        detail: {
+            orderId: 101,
+            status: "Success"
+        }
+    });
+
+    document.dispatchEvent(orderEvent);
+});
+
+document.addEventListener("orderPlaced", function(event) {
+    document.getElementById("triggerResult").textContent =
+        "Order ID: " + event.detail.orderId +
+        " Status: " + event.detail.status;
+});
+
+// MODULE 5: JavaScript Popup Boxes
+
+function alertBox() {
+    alert("Order placed successfully!");
+}
+
+function confirmBox() {
+    let result = confirm("Do you want to place the order?");
+
+    if (result) {
+        document.getElementById("popupResult").textContent =
+            "Order Confirmed";
+    } else {
+        document.getElementById("popupResult").textContent =
+            "Order Cancelled";
+    }
+}
+
+function promptBox() {
+    let name = prompt("Enter your name:");
+
+    if (name && name.trim() !== "") {
+        customerName = name.trim();
+
+        document.getElementById("popupResult").textContent =
+            "Welcome " + customerName;
+    }
+}
+
+// MINI APPLICATION: Food Menu and Shopping Cart
+
+function addToCart(name, price) {
+    let item = cartItems.find(function(food) {
+        return food.name === name;
+    });
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cartItems.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+
+    document.getElementById("cartItems").dispatchEvent(
+        new Event("itemAdded")
+    );
+}
+
+document.getElementById("cartItems").addEventListener("itemAdded", function() {
+    console.log("Cart Updated");
+});
+
+document.querySelectorAll(".addBtn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        addToCart(button.dataset.name, Number(button.dataset.price));
+    });
+});
+
+function displayCart() {
+    let cart = document.getElementById("cartItems");
+
+    cart.innerHTML = "";
+
+    let subtotal = 0;
+    let count = 0;
+
+    if (cartItems.length === 0) {
+        cart.innerHTML = "Your cart is empty.";
+    }
+
+    cartItems.forEach(function(item, index) {
+        let amount = item.price * item.quantity;
+
+        subtotal += amount;
+        count += item.quantity;
+
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            <div>
+                <b>${item.name}</b><br>
+                ₹${item.price} × ${item.quantity}
+                = ₹${amount}
+            </div>
+
+            <div>
+                <button onclick="changeQuantity(${index}, 1)">+</button>
+                <button onclick="changeQuantity(${index}, -1)">-</button>
+                <button onclick="removeItem(${index})">Remove</button>
+            </div>
+        `;
+
+        cart.appendChild(div);
+    });
+
+    let gst = subtotal * gstRate / 100;
+
+    let discount = subtotal >= 200
+        ? calculateDiscount(subtotal)
+        : 0;
+
+    let total = subtotal + gst - discount;
+
+    document.getElementById("subtotal").textContent =
+        subtotal.toFixed(2);
+
+    document.getElementById("gst").textContent =
+        gst.toFixed(2);
+
+    document.getElementById("discount").textContent =
+        discount.toFixed(2);
+
+    document.getElementById("total").textContent =
+        total.toFixed(2);
+
+    document.getElementById("cartCount").textContent =
+        count + " items";
+}
+
+function changeQuantity(index, value) {
+    cartItems[index].quantity += value;
+
+    if (cartItems[index].quantity <= 0) {
+        cartItems.splice(index, 1);
+    }
+
+    displayCart();
+}
+
+function removeItem(index) {
+    cartItems.splice(index, 1);
+    displayCart();
+}
+
+// FOOD IMAGES
+
+const foodImages = {
+    "Veg Fried Rice": "images/veg-fried-rice.jpg.jpg",
+    "Chicken Biryani": "images/chicken-biryani.jpg.jpg",
+    "Masala Dosa": "images/masala-dosa.jpg.jpg",
+    "Sandwich": "images/sandwich.jpg.jpg",
+    "Fresh Juice": "images/fresh-juice.jpg.jpg"
+};
+
+// Display Food Images
+
+document.querySelectorAll(".food-card").forEach(function(card) {
+
+    const addButton = card.querySelector(".addBtn");
+
+    if (!addButton) return;
+
+    const foodName = addButton.dataset.name;
+    const imagePath = foodImages[foodName];
+
+    if (imagePath) {
+
+        const img = document.createElement("img");
+
+        img.src = imagePath;
+        img.alt = foodName;
+        img.className = "food-image";
+
+        card.insertBefore(img, card.firstChild);
+    }
+
+});
+
+// Search Food Items
+
+document.getElementById("searchFood").addEventListener("input", function() {
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll(".food-card").forEach(function(card) {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+
+        card.style.display = name.includes(search) ? "" : "none";
+    });
+});
+
+// Place Order
+
+function placeOrder() {
+    if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let result = confirm("Do you want to place the order?");
+
+    if (result) {
+        let name = customerName || prompt("Enter your name:");
+
+        if (!name || name.trim() === "") {
+            return;
+        }
+
+        customerName = name.trim();
+
+        let total = document.getElementById("total").textContent;
+
+        alert("Order placed successfully!");
+
+        document.getElementById("orderResult").textContent =
+            "Thank you " + customerName +
+            "! Your order is successful. Total: ₹" + total;
+
+        cartItems = [];
+        displayCart();
+
+    } else {
+        document.getElementById("orderResult").textContent =
+            "Order Cancelled";
+    }
+}
+
+// IIFE
+
+(function() {
+    console.log("Canteen Application Initialized");
+})();
+
+// Window and Document Events
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("Page is ready");
+});
+
+window.addEventListener("resize", function() {
+    console.log("Window resized");
+});
+
+window.addEventListener("scroll", function() {
+    console.log("Page scrolling");
+});
+
+displayCart();
+
+//typewriter
+const typewriterElement=document.getElementById("typewriter");
+if(typewriterElement && typeof Typewriter!=="undefined"){
+    const typewriter=new
+    Typewriter(typewriterElement,{
+        loop:true,
+        delay:60,
+        deleteSpeed:35
+    });
+    typewriter
+        .typeString("Welcome to RGUKT Canteen!")
+        .pauseFor(1500)
+        .deleteAll()
+        .typeString("Order Your Favourite Food!")
+        .pauseFor(1500)
+        .deleteAll()
+        .typeString("Fresh Food,Happy Campus!")
+        .pauseFor(1500)
+        .deleteAll()
+        .start();
+}
+
+//particle.js
+document.addEventListener("DOMContentLoaded",function(){
+    if(typeof particlesJS==="undefined"){
+        console.error("Particles.js library not loaded!");
+        return;
+    }
+    const particleContainer=document.getElementById("particles-js");
+    if(!particleContainer){
+        console.error("Particles container not found!");
+        return;
+    }
+})
+    particlesJS("particles-js",{
+
+        particles:{
+            number:{
+                value:80,
+                density:{
+                    enable:true,
+                    value_area:800
+                }
+            },
+
+            color:{
+                value:"#ffffff"
+            },
+
+            shape:{
+                type:"circle"
+            },
+
+            opacity:{
+                value:0.7,
+                random:true
+            },
+
+            size:{
+                value:4,
+                random:true
+            },
+            line_linked:{
+                enable:true,
+                distance:150,
+                color:"#00ffff",
+                opacity:0.5,
+                width:1
+            },
+            move:{
+                enable:true,
+                speed:3,
+                direction:"none",
+                random:false,
+                straight:false,
+                out_mode:"out",
+                bounce:false
+            }
+        },
+        interactivity:{
+            detect_on:"canvas",
+            events:{
+                onhover:{
+                    enable:true,
+                    mode:"grab"
+                },
+                onclick:{
+                    enable:true,
+                    mode:"push"
+                },
+                resize:true
+            },
+            modes:{
+                grab:{
+                    distance:140,
+                    line_linked:{
+                        opacity:1
+                    }
+                },
+                push:{
+                    particles_nb:4
+                }
+            }
+        },
+        retina_detect:true
+    });
+
+console.log("Particles.js Initialized Successfully!");
+
+//vanilla tilt
+if(typeof VanillaTilt!=="undefined"){
+    VanillaTilt.init(
+        document.querySelectorAll(".food-card[data-tilt]"),
+        {
+            max:15,
+            speed:400,
+            glare:true,
+            "max-glare":0.3,
+            scale:1.05
+        }
+    );
+}
+>>>>>>> 3e76d58 (Added typewriter.js,particle.js,vanilla-tilt.js)
+
 
