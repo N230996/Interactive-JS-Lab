@@ -429,6 +429,9 @@ function placeOrder() {
         let total = document.getElementById("total").textContent;
 
         alert("Order placed successfully!");
+        playOrderAnimation();
+
+
 
         document.getElementById("orderResult").textContent =
             "Thank you " + customerName +
@@ -499,78 +502,78 @@ document.addEventListener("DOMContentLoaded",function(){
         return;
     }
 })
-particlesJS("particles-js",{
+    particlesJS("particles-js",{
 
-    particles:{
-        number:{
-            value:80,
-            density:{
-                enable:true,
-                value_area:800
-             }
-        },
-
-        color:{
-            value:"#ffffff"
-        },
-        shape:{
-            type:"circle"
-        },
-
-        opacity:{
-            value:0.7,
-            random:true
-        },
-
-         size:{
-            value:4,
-            random:true
-        },
-        line_linked:{
-            enable:true,
-            distance:150,
-            color:"#00ffff",
-            opacity:0.5,
-            width:1
-        },
-        move:{
-            enable:true,
-            speed:3,
-            direction:"none",
-            random:false,
-            straight:false,
-            out_mode:"out",
-            bounce:false
-        }
-    },
-        
-    interactivity:{
-        detect_on:"canvas",
-        events:{
-            onhover:{
-                enable:true,
-                mode:"grab"
-            },
-            onclick:{
-                enable:true,
-                mode:"push"
-            },
-            resize:true
-        },
-        modes:{
-            grab:{
-                distance:140,
-                line_linked:{
-                    opacity:1
+        particles:{
+            number:{
+                value:80,
+                density:{
+                    enable:true,
+                    value_area:800
                 }
             },
-            push:{
-                particles_nb:4
+
+            color:{
+                value:"#ffffff"
+            },
+
+            shape:{
+                type:"circle"
+            },
+
+            opacity:{
+                value:0.7,
+                random:true
+            },
+
+            size:{
+                value:4,
+                random:true
+            },
+            line_linked:{
+                enable:true,
+                distance:150,
+                color:"#00ffff",
+                opacity:0.5,
+                width:1
+            },
+            move:{
+                enable:true,
+                speed:3,
+                direction:"none",
+                random:false,
+                straight:false,
+                out_mode:"out",
+                bounce:false
             }
-        }
-    },
-    retina_detect:true
-});
+        },
+        interactivity:{
+            detect_on:"canvas",
+            events:{
+                onhover:{
+                    enable:true,
+                    mode:"grab"
+                },
+                onclick:{
+                    enable:true,
+                    mode:"push"
+                },
+                resize:true
+            },
+            modes:{
+                grab:{
+                    distance:140,
+                    line_linked:{
+                        opacity:1
+                    }
+                },
+                push:{
+                    particles_nb:4
+                }
+            }
+        },
+        retina_detect:true
+    });
 
 console.log("Particles.js Initialized Successfully!");
 
@@ -588,5 +591,119 @@ if(typeof VanillaTilt!=="undefined"){
     );
 }
 
+//GSAP
+/*if(typeof gsap!=="undefined"){
+
+    gsap.from(".welcome-content h1",{
+        duration:1.5,
+        y:-100,
+        opacity:0,
+        ease:"bounce"
+    });
+    gsap.from(".food-card",{
+        duration:1,
+        y:50,
+        opacity:0,
+        stagger:0.3,
+        delay:0.5
+    });
+    gsap.from(".explore-btn",{
+        duration:1,
+        scale:0,
+        opacity:0,
+        delay:1
+    });
+    console.log("GSAP intialized");
+}*/
+
+//AOS
+if(typeof AOS!=="undefined"){
+    AOS.init({
+        duration:1000,
+        delay:200,
+        once:true,
+        offset:100
+    });
+    console.log("AOS initialized");
+}
+
+//ScrollReveal
+if(typeof ScrollReveal!=="undefined"){
+    ScrollReveal().reveal(".food-card",{
+        distance:"60px",
+        origin:"bottom",
+        duration:1000,
+        delay:200,
+        interval:200,
+        reset:false
+    });
+    ScrollReveal().reveal(".food-menu h2",{
+        distance:"50px",
+        origin:"left",
+        duration:1200
+    });
+    console.log("ScrollReveal initialized");
+}
+
+let orderAnimation = null;
+let lottieReady = false;
+let pendingAnimation = false;
+
+// Initialize Lottie
+function initOrderAnimation() {
+    const container = document.getElementById("order-animation");
+
+    if (!window.lottie) {
+        console.error("Lottie library is not loaded!");
+        return;
+    }
+
+    if (!container) {
+        console.error("Order animation container not found!");
+        return;
+    }
+
+    orderAnimation = lottie.loadAnimation({
+        container: container,
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        path: "./animations/order-success.json"
+    });
+
+    orderAnimation.addEventListener("DOMLoaded", function () {
+        lottieReady = true;
+        console.log("Order animation loaded successfully!");
+
+        // Play if an order was placed while loading
+        if (pendingAnimation) {
+            pendingAnimation = false;
+            playOrderAnimation();
+        }
+    });
+
+    orderAnimation.addEventListener("data_failed", function () {
+        console.error("Failed to load order-success.json. Check the file path!");
+    });
+}
+
+// Handle both normal and late script loading
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOrderAnimation);
+} else {
+    initOrderAnimation();
+}
+
+// Play animation
+function playOrderAnimation() {
+    if (!lottieReady || !orderAnimation) {
+        pendingAnimation = true;
+        console.warn("Animation is still loading. It will play when ready.");
+        return;
+    }
+
+    orderAnimation.stop();
+    orderAnimation.goToAndPlay(0, true);
+}
 
 
