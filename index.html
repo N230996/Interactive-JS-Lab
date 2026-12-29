@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +12,15 @@
     <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <!--for vanilla Tilt-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!--for GSAP(GreenSock Animation Platform)-->
+    <!--<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>-->
+    <!--for Animate on Scroll-->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!--ScrollReveal.js-->
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <!--Lottie Web-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
     <script src="script.js" defer></script>
     
 </head>
@@ -203,7 +210,7 @@
     <p id="popupResult"></p>
 </section>
 
-<section id="menu">
+<section id="menu" data-aos="fade-down">
     <h2>Food Menu & Shopping Cart</h2>
 
     <input type="text" id="searchFood" placeholder="Search food items...">
@@ -258,7 +265,9 @@
 
         <button onclick="placeOrder()">Place Order</button>
         <p id="orderResult"></p>
+        <div id="order-animation" style="width:200px;height:200px;margin:auto;"></div>
     </div>
+    
 </section>
 
 <footer>
@@ -268,5 +277,5 @@
 </footer>
 
 </body>
-
+>>>>>>> 3e76d58 (Added typewriter.js,particle.js,vanilla-tilt.js)
 </html>
